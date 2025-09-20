@@ -1,0 +1,122 @@
+# .cursorrules
+# Mini Web Uygulaması Güvenlik Scannerı - Cursor CI kuralları
+# Amaç: PHP ile yazılmış basit XSS ve SQLi tarayıcıyı CI ortamında test etmek ve değerlendirmek.
+
+project:
+  name: "mini-websec-scanner"
+  description: "Basit XSS ve SQL Injection taraması yapan PHP CLI/HTTP aracı."
+  language: "php"
+  entrypoint: "scanner.php"
+  run_command: "php scanner.php --target=http://localhost:8000 --checks=xss,sqli --output=json"
+
+requirements:
+  php: ">=8.0"
+  extensions:
+    - curl
+    - pdo
+  dev_dependencies:
+    - phpunit/phpunit
+  optional:
+    - guzzlehttp/guzzle
+    - symfony/console
+
+security_notice: |
+  Bu araç yalnızca izin verilen test hedeflerinde kullanılmalıdır.
+  İzinsiz tarama yasa dışıdır ve etik dışıdır. CI ortamında sadece repository içi fixtures/test server'larına izin verin.
+
+interface_requirements:
+  - CLI argümanları: --target, --checks, --payloads, --timeout, --output
+  - Output formatı: JSON (varsayılan) veya düz metin (opsiyonel)
+  - Exit codes: 0 = başarılı çalışma (bulgu olsun/olmasın), 2 = kritik hata (örn. param eksik)
+
+expected_input_examples:
+  - php scanner.php --target="http://localhost:8000/echo.php?name=Ferhat" --checks=xss --payloads="<script>alert(1)</script>"
+  - php scanner.php --target="http://localhost:8001/user.php?id=1" --checks=sqli --payloads="' OR '1'='1"
+
+expected_output_schema:
+  type: object
+  properties:
+    target: { type: string }
+    scanned_at: { type: string, format: date-time }
+    results:
+      type: array
+      items:
+        type: object
+        properties:
+          parameter: { type: string }
+          payload: { type: string }
+          vulnerability: { type: string, enum: ["xss","sqli","none"] }
+          evidence: { type: string }
+          confidence: { type: string, enum: ["low","medium","high"] }
+
+tests:
+  - name: "unit_tests"
+    description: "Phpunit ile birim/integration testleri çalıştır."
+    command: "vendor/bin/phpunit --configuration phpunit.xml"
+    timeout_seconds: 120
+
+  - name: "functional_echo_xss"
+    description: "Local echo sunucusunda XSS tespit testi (tests/fixtures/echo_server.php)."
+    steps:
+      - run: "php -S localhost:8000 tests/fixtures/echo_server.php > /dev/null 2>&1 &"
+      - wait: 1
+      - run: "php scanner.php --target='http://localhost:8000/echo.php?name=Ferhat' --checks=xss --payloads=\"<script>alert(1)</script>\" --output=json > /tmp/scan_echo.json"
+      - assert_jsonpath: { path: "$.results[0].vulnerability", equals: "xss" }
+
+  - name: "functional_sqli"
+    description: "Local sqli sunucusunda basit SQLi testi (tests/fixtures/sqli_server.php)."
+    steps:
+      - run: "php -S localhost:8001 tests/fixtures/sqli_server.php > /dev/null 2>&1 &"
+      - wait: 1
+      - run: "php scanner.php --target='http://localhost:8001/user.php?id=1' --checks=sqli --payloads=\"' OR '1'='1\" --output=json > /tmp/scan_sqli.json"
+      - assert_jsonpath: { path: "$.results[0].vulnerability", equals: "sqli" }
+
+hidden_tests:
+  - name: "false_positive_rate"
+    description: "Aşırı false-positive üretimini engelle (çok yüksek false positive başarısız sayılır)."
+    command: "php tests/verify_false_positives.php"
+    timeout_seconds: 60
+
+grading:
+  correctness: 50      # gerçek zafiyetleri tespit etme ve kanıt gösterme
+  reliability: 20      # false positive oranı düşük olmalı
+  code_quality: 10     # okunabilirlik, modülerlik, yorum
+  security_practices: 10 # güvenlik uyarıları, hassas veri yönetimi
+  docs_and_tests: 10   # README, phpunit, fixtures
+
+evaluation_criteria:
+  - "XSS tespiti: payload gönderilip response içinde payload'un veya decode edilmiş eşdeğerinin görünürlüğü kanıtlanmalı."
+  - "SQLi tespiti: en az error-based veya boolean-based tekniğinden biri denenmeli; kanıt gösterilmeli."
+  - "Output JSON schema kurala uygun olmalı."
+  - "CLI parametreleri esnek ve dokümante olmalı."
+  - "CI'de tests/fixtures ile tarama izole edilebilmeli."
+
+allowed_libraries:
+  - "guzzlehttp/guzzle"
+  - "symfony/console"
+  - "phpunit/phpunit (dev)"
+
+forbidden_actions:
+  - "CI sırasında dışa yönelik izinsiz taramalar"
+  - "Kapalı kaynak 3rd-party scanner'lara dayalı sonuç çıkarma"
+  - "Hassas credential'ların repository'de tutulması"
+
+timeouts:
+  run_timeout_seconds: 120
+  test_timeout_seconds: 300
+
+deliverables_checklist:
+  - "scanner.php veya src/ altı (ör: src/HttpClient.php, src/Analyzer.php, src/Payloads.php, src/Reporter.php)"
+  - "composer.json (varsa) ve vendor/ bağımlılıkları (CI'de composer install yapılacak)"
+  - "README.md (kurulum, kullanım, örnekler, etik uyarı)"
+  - "phpunit.xml ve tests/ dizini (unit ve fixtures)"
+  - "tests/fixtures/echo_server.php"
+  - "tests/fixtures/sqli_server.php"
+  - ".gitignore ve LICENSE"
+
+notes:
+  - "Fixture sunucuları tests/fixtures içinde olmalı; CI ortamında php -S ile başlatılmalı."
+  - "Scanner response analizinde HTML entity decode & basit DOM kontrolü kullanılmalı."
+  - "SQLi tespitinde time-based test kullanılıyorsa CI ortamı network/CPU zamanlamasına dikkat edin (flaky olabilir)."
+
+# Son: CI çıktısını incelemek için /tmp/ içindeki json dosyalarını kullanabilirsiniz.

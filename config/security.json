@@ -1,0 +1,15 @@
+{
+    "allowed_domains": [],
+    "max_timeout": 30,
+    "max_payloads": 50,
+    "rate_limit": {
+        "window_seconds": 300,
+        "max_requests": 10
+    },
+    "security_notes": [
+        "Bu dosya güvenlik ayarlarını içerir",
+        "allowed_domains boş ise tüm domain'lere izin verilir",
+        "Rate limiting ile kötüye kullanımı önleyin",
+        "Dikkatli kullanın - sadece kendi sitelerinizi test edin"
+    ]
+}

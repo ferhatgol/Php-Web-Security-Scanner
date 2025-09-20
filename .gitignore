@@ -1,0 +1,54 @@
+# Composer
+/vendor/
+composer.lock
+
+# PHPUnit
+.phpunit.cache/
+coverage/
+tests/results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+tmp/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Build artifacts
+/build/
+/dist/
+
+# Cache
+/cache/
+*.cache
+
+# Database
+*.sqlite
+*.db
+
+# Backup files
+*.bak
+*.backup
+
+# Test artifacts
+/test-results/
+/phpunit-results.xml

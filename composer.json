@@ -1,0 +1,45 @@
+{
+    "name": "mini-websec-scanner/scanner",
+    "description": "Basit XSS ve SQL Injection taraması yapan PHP CLI/HTTP aracı",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Mini WebSec Scanner Team",
+            "email": "team@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "ext-curl": "*",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Gelişmiş HTTP client için (opsiyonel)",
+        "symfony/console": "Gelişmiş CLI arayüzü için (opsiyonel)"
+    },
+    "autoload": {
+        "psr-4": {
+            "MiniWebSecScanner\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MiniWebSecScanner\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "test-coverage": "vendor/bin/phpunit --coverage-html coverage",
+        "scan": "php scanner.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
