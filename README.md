@@ -1,9 +1,11 @@
-# 🛡️ Mini Web Güvenlik Scanner
+# 🛡️ PHP Web Security Scanner
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-blue.svg)](https://php.net)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Web Interface](https://img.shields.io/badge/Web%20Interface-Available-orange.svg)](#-web-arayüzü)
 [![CLI Support](https://img.shields.io/badge/CLI-Supported-purple.svg)](#-cli-kullanımı)
+[![GitHub Stars](https://img.shields.io/github/stars/ferhatgol/Php-Web-Security-Scanner.svg?style=social&label=Star)](https://github.com/ferhatgol/Php-Web-Security-Scanner)
+[![GitHub Forks](https://img.shields.io/github/forks/ferhatgol/Php-Web-Security-Scanner.svg?style=social&label=Fork)](https://github.com/ferhatgol/Php-Web-Security-Scanner)
 
 Modern, kullanıcı dostu web güvenlik tarayıcısı. XSS ve SQL Injection zafiyetlerini tespit eder.
 
@@ -302,8 +304,8 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 
 **⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!**
 
-[![GitHub stars](https://img.shields.io/github/stars/username/mini-web-security-scanner.svg?style=social&label=Star)](https://github.com/username/mini-web-security-scanner)
-[![GitHub forks](https://img.shields.io/github/forks/username/mini-web-security-scanner.svg?style=social&label=Fork)](https://github.com/username/mini-web-security-scanner)
+[![GitHub stars](https://img.shields.io/github/stars/ferhatgol/Php-Web-Security-Scanner.svg?style=social&label=Star)](https://github.com/ferhatgol/Php-Web-Security-Scanner)
+[![GitHub forks](https://img.shields.io/github/forks/ferhatgol/Php-Web-Security-Scanner.svg?style=social&label=Fork)](https://github.com/ferhatgol/Php-Web-Security-Scanner)
 
 **🚨 Unutmayın**: Bu araç sadece eğitim ve test amaçlıdır. İzinsiz tarama yapmayın!
 
