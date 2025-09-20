@@ -41,7 +41,7 @@ Modern, kullanıcı dostu web güvenlik tarayıcısı. XSS ve SQL Injection zafi
 
 ```bash
 # Repository'yi klonlayın
-git clone https://github.com/username/mini-web-security-scanner.git
+git clone https://github.com/ferhatgol/mini-web-security-scanner.git
 cd mini-web-security-scanner
 
 # Bağımlılıkları yükleyin
